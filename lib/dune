@@ -1,0 +1,4 @@
+(library
+ (name attn_ox)
+ (wrapped true)
+ (libraries ocaml_simd ocaml_simd.avx))

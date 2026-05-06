@@ -1,0 +1,3 @@
+(tests
+ (names grad_check sanity)
+ (libraries attn_ox alcotest))
