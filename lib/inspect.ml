@@ -7,8 +7,10 @@
 
    Reads activation caches that the forward pass populated. *)
 
+let hex_digit n = Printf.sprintf "%x" n   (* 0..9 -> "0".."9", 10..15 -> "a".."f" *)
+
 let token_label tok =
-  if tok < 10 then string_of_int tok
+  if tok < Data.radix then hex_digit tok
   else if tok = Data.plus then "+"
   else if tok = Data.eq then "="
   else if tok = Data.bos then "BOS"
@@ -18,9 +20,9 @@ let token_label tok =
 let position_label ex i =
   match i with
   | 0 -> "BOS"
-  | 1 -> string_of_int ex.Data.a
+  | 1 -> hex_digit ex.Data.a
   | 2 -> "+"
-  | 3 -> string_of_int ex.Data.b
+  | 3 -> hex_digit ex.Data.b
   | 4 -> "="
   | 5 -> "c1"
   | 6 -> "c2"
@@ -92,7 +94,7 @@ let dump_example model (ex : Data.example) =
   let logits = Model.forward model ~ids:ex.Data.ids in
   let seq_len = ex.Data.ids |> Array.length in
 
-  Printf.printf "\n────────── inspecting %d + %d ──────────\n" ex.Data.a ex.Data.b;
+  Printf.printf "\n────────── inspecting %x + %x ──────────\n" ex.Data.a ex.Data.b;
   Printf.printf "input ids  : ";
   Array.iter (fun t -> Printf.printf "%s " (token_label t)) ex.Data.ids;
   Printf.printf "\n";

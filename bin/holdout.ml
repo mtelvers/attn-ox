@@ -118,7 +118,7 @@ let run_experiment ~train_frac ~split_seed ~train_seed =
     Printf.printf "  held-out errors (%d):\n" (List.length errors);
     List.iter
       (fun (ex, p1, p2) ->
-        Printf.printf "    %d + %d = %d%d  (truth %d%d)\n" ex.Data.a ex.Data.b
+        Printf.printf "    %x + %x = %x%x  (truth %x%x)\n" ex.Data.a ex.Data.b
           p1 p2 ex.Data.targets.(4) ex.Data.targets.(5))
       errors
   end else

@@ -43,12 +43,12 @@ let default_config : config = {
   d_model = 32;
   n_heads = 2;
   d_ff = 128;
-  steps = 1000;
+  steps = 5000;
   batch_size = 16;
   base_lr = 1e-3;
   warmup_steps = 50;
   weight_decay = 0.01;
-  eval_every = 50;
+  eval_every = 250;
 }
 
 let argmax_row logits ~row =
@@ -146,11 +146,11 @@ let run ?(cfg = default_config) ?(seed = 0) ?(verbose = true) () =
       let p1 = argmax_row logits ~row:4 in
       let p2 = argmax_row logits ~row:5 in
       let ok = p1 = ex.Data.targets.(4) && p2 = ex.Data.targets.(5) in
-      Printf.printf "  %d + %d = %d%d  (truth %d%d)  %s\n" ex.Data.a ex.Data.b
+      Printf.printf "  %x + %x = %x%x  (truth %x%x)  %s\n" ex.Data.a ex.Data.b
         p1 p2 ex.Data.targets.(4) ex.Data.targets.(5)
         (if ok then "OK" else "WRONG")
     done;
-    Inspect.dump_example model (Data.make 7 5)
+    Inspect.dump_example model (Data.make 8 10)
   end;
   {
     cfg;
